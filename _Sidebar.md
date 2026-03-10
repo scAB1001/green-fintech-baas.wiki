@@ -41,9 +41,6 @@
 - [Strategy](Backend-Testing-Strategy)
 - [Plan](Backend-Testing-Plan)
 
-### User Interface
-- [User Interface Tests](User-Interface-Tests)
-
 ## Group Deliverables (CI/CD)
 - [Actions (CI/CD) Overview](Actions-CI-CD)
 - [Continuous Integration (CI)](Continuous-Integration)
