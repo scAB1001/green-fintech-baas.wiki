@@ -41,10 +41,6 @@
 - [Strategy](Backend-Testing-Strategy)
 - [Plan](Backend-Testing-Plan)
 
-### Frontend
-- [Strategy](Frontend-Testing-Strategy) 
-- [Plan](Frontend-Testing-Plan)
-
 ### User Interface
 - [User Interface Tests](User-Interface-Tests)
 
