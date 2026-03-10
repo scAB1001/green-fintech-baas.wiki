@@ -1,17 +1,6 @@
 # Wiki Contents
 - [🏠 Home](Home)
 
-## Project Management (Agile)
-- [Backlog & Kanban Strategy](Projects-for-Product-Backlog-Table-and-Kanban)
-- [Requirements Review](Requirements)
-
-|     Sprint 1     |      Sprint 2      |      Sprint 3      |
-| :--------------: | :----------------: | :----------------: |
-| [Plan](Sprint-1) | [Plan](Sprint-2)   | [Plan](Sprint-3)   |
-| [Review](Rev-1)  | [Review](Rev-2)    | [Review](Rev-3)    |
-
-- [Final Documentation](Final-Documentation)
-
 ## User & Technical Documentation
 - [GitHub Usage Guide](GitHub-Usage-Guide)
 - [Development Setup Guide](Development-Setup-Guide)
@@ -19,30 +8,27 @@
 - [Automation (GitHub Actions) Guide](Automation-Guide)
 - [PEP8 Code Guide](PEP8-Code-Guide)
 
-## Research Documentation
-- [(Market) Research and Diagrams](Research-and-Diagrams)
-- [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
+## Research & Requirements
+- [Market Research & Analysis](Market-Research)
 - [Requirements Analysis](Requirements-Analysis)
-- [Analysis of Research and Questions](Analysis-of-Research)
+- [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
-## UI Design Documentation
+## API Design & Usage
 - [FastAPI UI Usage and Navigation](FastAPI-UI-Usage)
-- [Wireframes](Wireframes)
-- [Design Decisions](Design-Decisions)
-- [Colour Scheme and Styling Guide](Colour-Scheme-and-Styling)
+- [PDF Quote Generation & Design](PDF-Quote-Design)
+- [Data Export Formatting (CSV)](Data-Export-Formatting)
 
 ## Technical Design Documentation
 - [Overall Technical Design](Overall-Technical-Design)
 - [Site Architecture](Site-Architecture)
 - [Database Guide](Database-Guide)
 
-## Testing Strategy, Plan and Results
-### Backend
-- [Strategy](Backend-Testing-Strategy)
-- [Plan](Backend-Testing-Plan)
+## Testing Strategy & Results
+- [Backend Testing Strategy](Backend-Testing-Strategy)
+- [Backend Testing Plan](Backend-Testing-Plan)
+- [API Interface Testing](API-Interface-Testing)
 
-## Group Deliverables (CI/CD)
-- [Actions (CI/CD) Overview](Actions-CI-CD)
+## DevOps & Security
 - [Continuous Integration (CI)](Continuous-Integration)
-- [Release Management](Release)
-- [Security Strategy](Security)
+- [Release Management (GHCR)](Release-Management)
+- [Security Strategy (GitGuardian)](Security-Strategy)
