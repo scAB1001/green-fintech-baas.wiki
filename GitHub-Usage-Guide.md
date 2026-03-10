@@ -68,13 +68,15 @@ uv run pre-commit install
 
 ## 2. Project Standards
 
-### Branching Convention
+### Branching Convention (Git Flow)
 
-**This project strictly enforces a modified form of _Feature Branching_.** All work must be done on isolated feature branches. These branches are based off of a `develop` branch which sits beneath the `main`, production branch.
+**This project strictly enforces a modified form of *Feature Branching* known as Git Flow.** All daily engineering work must be done on isolated feature branches. These branches are based off of the `develop` branch, which serves as our active integration trunk. The `main` branch is strictly reserved for production releases.
 
-Do **not** push directly to `main`. Name your branches based on the type of work and the issue tracker number (if applicable).
+Do **not** push directly to `main` or `develop`.
 
-**Format:** `<type>/<issue-number>/<short-description>`
+**Workflow:** `feature/xxx` -> opens PR into -> `develop` -> opens PR into -> `main`.
+
+**Branch Naming Format:** `<type>/<issue-number>/<short-description>`
 
 * `feat/12/esg-metrics-ingestion`
 * `fix/34/asyncpg-timeout`
@@ -170,24 +172,24 @@ Delete the `<<<<`, `====`, and `>>>>` markers, save the file, `git add` it, and 
 
 ## 5. Repository Governance & Settings
 
-To ensure code quality, maintain a pristine Git history, and automate security, this repository is configured with strict governance rules. These settings enforce our CI/CD philosophy and protect the `main` deployment branch.
+To ensure code quality, maintain a pristine Git history, and automate security, this repository is configured with strict governance rules. These settings enforce our CI/CD philosophy and protect our persistent branches.
 
-### Branch Protection Rules (`main`)
+### Branch Protection Rules (`main` & `develop`)
 
-The `main` branch represents the production state of the BaaS. Direct pushes are mathematically blocked by GitHub. All changes must enter `main` via a Pull Request that satisfies the following conditions:
+Direct pushes are mathematically blocked by GitHub for both our staging (`develop`) and production (`main`) branches. All changes must enter via a Pull Request that satisfies the following conditions:
 
 * **Required Status Checks:** The PR cannot be merged unless the GitHub Actions `CI` workflow (Pytest coverage, Docker dry-run, and Ruff linting) passes successfully.
 * **No Bypassing:** These rules apply to all administrators and repository owners to prevent accidental deployments of broken code.
 
 ### Pull Request & Merge Strategy
 
-* **Squash Merging Exclusively:** Standard merge commits are disabled. We enforce **Squash Merging**. This takes all incremental commits from a feature branch and squashes them into a single, clean commit on the `main` branch.
-* **Why Squash?** Our automated release pipeline (`release.yaml`) calculates semantic versions based on the commit history. Squashing ensures only finalised, Conventional Commits (e.g., `feat:`, `fix:`) enter the `main` timeline, preventing versioning bloat.
-* **Auto-Deletion:** Head branches are automatically deleted upon a successful merge to keep the remote repository clean.
+* **Squash Merging Exclusively:** Standard merge commits are disabled. We enforce **Squash Merging**. This takes all incremental commits from a feature branch and squashes them into a single, clean commit on the target branch.
+* **Why Squash?** Our automated release pipeline (`release.yaml`) calculates semantic versions based on the commit history. Squashing ensures only finalised, Conventional Commits (e.g., `feat:`, `fix:`) enter the timeline, preventing versioning bloat.
+* **Smart Auto-Deletion:** The repository is configured to automatically delete head branches upon a successful merge. However, because `develop` is shielded by a Branch Protection Rule, it becomes immortal. Feature branches evaporate cleanly into `develop`, but `develop` is never deleted when releasing to `main`.
 
 ### Automated Security & Dependabot
 
-* **Dependabot Alerts & Updates:** Enabled to automatically scan the `pyproject.toml` and `uv.lock` files for known CVEs (Common Vulnerabilities and Exposures). Dependabot will automatically open PRs to patch vulnerable dependencies.
+* **Dependabot Alerts & Updates:** Enabled to automatically scan our multiple ecosystems (`uv`, `docker`, `github-actions`, and `pre-commit`) for known CVEs (Common Vulnerabilities and Exposures). Dependabot will automatically open PRs to patch vulnerable dependencies.
 * **Secret Protection:** Enabled natively via GitHub, and augmented by our custom GitGuardian workflow, to prevent the accidental exposure of API keys or database credentials.
 
 ### GitHub Actions (Secrets Management)
