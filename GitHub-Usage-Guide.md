@@ -14,8 +14,9 @@ cd green-fintech-baas
 
 ### Git Configuration (One-Time Setup)
 
-Ensure your commits are properly attributed to you:
+Ensure your commits are properly attributed to you and optimise your local Git environment for speed and safety. Run these commands in your terminal:
 
+**1. Identity Setup**
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
@@ -23,12 +24,33 @@ git config --global init.defaultBranch main
 
 ```
 
-*(Optional but highly recommended) Enable `rerere` to remember how you resolved previous merge conflicts:*
+**2. Quality of Life & Automation**
+These settings remove friction from daily Git operations:
 
 ```bash
+# Automatically create remote branches when pushing a new local branch
+git config --global push.autoSetupRemote true
+
+# Prevent merge commits when pulling remote changes into your local branch
+git config --global pull.rebase true
+
+# Remember how you resolved previous merge conflicts and auto-resolve them in the future
 git config --global rerere.enabled true
 
 ```
+
+**3. Speed Aliases**
+We recommend setting up these industry-standard shorthand aliases to speed up terminal workflow:
+
+```bash
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.st status
+
+```
+
+*Usage Example: Instead of typing `git checkout -b feature/new-endpoint`, you can now just type `git co -b feature/new-endpoint`.*
 
 ### 🔒 Crucial: Install Git Hooks
 
@@ -170,7 +192,7 @@ The `main` branch represents the production state of the BaaS. Direct pushes are
 
 ### GitHub Actions (Secrets Management)
 
-To maintain a zero-trust architecture, sensitive credentials are never hardcoded in the repository. They are managed strictly via **Repository Secrets** (injected dynamically at runtime):
+To maintain a zero-trust architecture, sensitive credentials are never hard-coded in the repository. They are managed strictly via **Repository Secrets** (injected dynamically at runtime):
 
 * `CI_PG_PASSWORD`: Dummy password to provision the ephemeral CI database.
 * `CODECOV_TOKEN`: Authenticates the CI runner to upload Pytest coverage reports.
