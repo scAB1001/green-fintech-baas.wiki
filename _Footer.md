@@ -1,6 +1,3 @@
----
-
-### 🧭 Navigation
 **[🏠 Home](../../wiki)** | **[🏗️ Architecture & Design](Architecture)** | **[🚀 Setup Guide](Setup-Guide)** | **[⚙️ CI/CD & Automation](Automation-Guide)** | **[📊 Requirements Analysis](Requirements)** | **[📊 Requirements Analysis](Requirements)** <br>
 
 <div align="center">
