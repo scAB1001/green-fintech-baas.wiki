@@ -68,3 +68,14 @@ To execute these workflows successfully, repository administrators must configur
 * `CODECOV_TOKEN`: For uploading test coverage metrics.
 * `GITGUARDIAN_TOKEN`: For executing the ggshield security scans.
 * `GITHUB_TOKEN`: (Automatically provided by GitHub) Used with `pull-requests: write` and `packages: write` permissions to open release PRs and push Docker images.
+
+### References
+
+To learn more about the technologies and implementations, follow these links:
+* For ggshield and the security scan - [Git Guardian](https://www.gitguardian.com/)
+* For code coverage - [Code Cov](https://about.codecov.io/)
+* For managing Docker images [GitHub Container Registry (GHCR)](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
+* For GitHub Configurations: 
+* * [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens), 
+* * [Dependabot](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide) and 
+* * [Actions](https://github.com/features/actions)
