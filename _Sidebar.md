@@ -9,7 +9,7 @@
 - [PEP8 Code Guide](PEP8-Code-Guide)
 
 ## Research & Requirements
-- [Market Research & Data Sourcing](Market Research & Data Sourcing)
+- [Market Research & Data Sourcing](Market-Research-&-Data-Sourcing)
 - [Requirements Analysis](Requirements-Analysis)
 - [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
