@@ -27,8 +27,3 @@
 - [Backend Testing Strategy](Backend-Testing-Strategy)
 - [Backend Testing Plan](Backend-Testing-Plan)
 - [API Interface Testing](API-Interface-Testing)
-
-## DevOps & Security
-- [Continuous Integration (CI)](Continuous-Integration)
-- [Release Management (GHCR)](Release-Management)
-- [Security Strategy (GitGuardian)](Security-Strategy)
