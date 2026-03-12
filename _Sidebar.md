@@ -14,7 +14,7 @@
 - [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
 ## API Design & Usage
-- [FastAPI UI Usage and Navigation](FastAPI-UI-Usage)
+- [API Documentation](API-Documentation)
 - [PDF Quote Generation & Design](PDF-Quote-Design)
 - [Data Export Formatting (CSV)](Data-Export-Formatting)
 
