@@ -14,22 +14,22 @@ This platform is engineered for modern, containerised workflows. Ensure your loc
 
 The container configurations and bash orchestration scripts have been natively compiled and verified against the following specification:
 
-* **OS: ** Linux Mint 22.3 (Ubuntu 24.04 base) | Kernel 6.17.0 x86_64
-* **Compute: ** AMD Ryzen 5 7520U(Quad Core, Boost 4.3GHz) | 32.0 GB Physical RAM
-* **Compiler/Runtime: ** GCC v13.3.0 | Python 3.12
+* **OS:** Linux Mint 22.3 (Ubuntu 24.04 base) | Kernel 6.17.0 x86_64
+* **Compute:** AMD Ryzen 5 7520U(Quad Core, Boost 4.3GHz) | 32.0 GB Physical RAM
+* **Compiler/Runtime:** GCC v13.3.0 | Python 3.12
 
 ### Required Tooling
 
 Ensure the following system-level dependencies are installed and configured in your system PATH:
 
-1. ** Python 3.12: ** The core runtime for the FastAPI application.
-2. ** Git: ** For version control repository management.
-3. ** Docker & Docker Compose: ** Utilised to spin up isolated database and caching layers without polluting the host OS.
-4. ** uv(Astral): ** Our primary package manager. It replaces traditional tools like `pip` and `poetry`. Written in Rust, `uv` reads the provided `uv.lock` file to resolve and install the exact Python dependency tree deterministically in milliseconds.
-* *Installation: * `curl - LsSf https: // astral.sh/uv/install.sh | sh`
+1. **Python 3.12:** The core runtime for the FastAPI application.
+2. **Git:** For version control repository management.
+3. **Docker & Docker Compose:** Utilised to spin up isolated database and caching layers without polluting the host OS.
+4. **uv(Astral):** Our primary package manager. It replaces traditional tools like `pip` and `poetry`. Written in Rust, `uv` reads the provided `uv.lock` file to resolve and install the exact Python dependency tree deterministically in milliseconds.
+* *Installation:* `curl - LsSf https: // astral.sh/uv/install.sh | sh`
 
 
-5. ** IDE: ** Visual Studio Code(VS Code) or any modern IDE with Python type-checking support.
+5. **IDE:** Visual Studio Code(VS Code) or any modern IDE with Python type-checking support.
 
 ---
 
@@ -39,12 +39,12 @@ To actively ingest live corporate data, the BaaS engine requires external API ac
 
 ### OpenCorporates API
 
-As an academic project, you qualify for the OpenCorporates ** Public Benefit ** tier.
+As an academic project, you qualify for the OpenCorporates **Public Benefit** tier.
 
 1. Create an account at OpenCorporates.
 2. Submit the[[Public Benefit Projects Form](https: // opencorporates.atlassian.net/servicedesk/customer/portal/4/group/16/create/36)](https: // opencorporates.atlassian.net/servicedesk/customer/portal/4/group/16/create/36) using your university email address.
-3. ** Rate Limits: ** This tier permits up to 10, 000 calls per day and 50, 000 calls per month.
-4. ** Legal Attribution: ** OpenCorporates data is provided under strict open-data licenses. Explicit attribution is legally required for published projects. Review the [[API Terms of Service](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /)](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /) and [[General Terms of Use](https: // opencorporates.com/terms-of-use-2/)](https: // opencorporates.com/terms-of-use-2/).
+3. **Rate Limits:** This tier permits up to 10, 000 calls per day and 50, 000 calls per month.
+4. **Legal Attribution:** OpenCorporates data is provided under strict open-data licenses. Explicit attribution is legally required for published projects. Review the [[API Terms of Service](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /) ](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /) and [[General Terms of Use](https: // opencorporates.com/terms-of-use-2/)](https: // opencorporates.com/terms-of-use-2/).
 
 ### UK Government Emissions Data
 
@@ -99,7 +99,7 @@ DATABASE_URL = postgresql+asyncpg: // postgres: postgres@localhost: 5432/green_f
 
 # Redis Configuration
 REDIS_PASSWORD = dev_password
-REDIS_URL = redis: // : dev_password@localhost: 6379
+REDIS_URL = redis: //: dev_password@localhost: 6379
 
 # External APIs
 OPENCORPORATES_API_KEY = your_development_key_here
@@ -129,7 +129,7 @@ This approach containerises the entire architecture(API, Database, Cache) into a
 
 ```
 
-**What happens under the hood: **
+**What happens under the hood:**
 
 1. Evaluates `compose.yaml` to build the `green-fintech-api` multi-stage Dockerfile.
 2. Spins up `green-fintech-db` (PostgreSQL) and `green-fintech-cache` (Redis).
