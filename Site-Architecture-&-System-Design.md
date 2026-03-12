@@ -12,8 +12,11 @@ The BaaS platform operates as a containerised backend utilizing a highly asynchr
 
 ```mermaid
 graph TD
-    Client([Client / Swagger UI]) -->|HTTP REST| API[FastAPI Entrypoint]
-
+    Client([Client / Swagger UI]) -->|HTTP REST + X-API-Key| Auth{API Gateway / Auth}
+    Auth -->|Valid Key| API[FastAPI Entrypoint]
+    Auth -->|Invalid Key| 401([401 Unauthorized])
+    
+    subgraph Containerized Infrastructure
     subgraph Containerized Infrastructure
         API -->|Cache-Aside | Cache[(Redis Cache)]
         API -->|Async Session| DB[(PostgreSQL 18)]
