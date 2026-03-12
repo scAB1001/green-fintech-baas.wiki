@@ -4,6 +4,7 @@ _**Note:** This information can also be found in PDF format within the project's
 The Green FinTech Banking-as-a-Service (BaaS) API provides asynchronous, high-performance endpoints for corporate ESG tracking and Sustainability-Linked Loan (SLL) simulations. This documentation serves as your comprehensive reference for integrating our SLL calculation engine into your financial workflows.
 
 **Base URL:** `http://localhost:8080/api/v1`
+
 **Content Type:** `application/json` (unless requesting binary files)
 
 #### 🚀 Getting Started & Interactive Docs
@@ -36,7 +37,8 @@ This collection of endpoints establishes the foundational master-data spine of t
 
 **`POST /companies/`**
 
-Ingests a new company by verifying its UK Companies House ID against the live OpenCorporates API. This ensures all entities in the BaaS represent legally verified entities.
+Ingests a new company by verifying its UK Companies House ID against the live OpenCorporates API. 
+This ensures all entities in the BaaS represent legally verified entities.
 
 * **Request Example:**
 ```bash
