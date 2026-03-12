@@ -20,5 +20,4 @@
 
 ## Testing Strategy & Results
 - [Backend Testing Strategy](Backend-Testing-Strategy)
-- [Backend Testing Plan](Backend-Testing-Plan)
 - [API Interface Testing](API-Interface-Testing)
