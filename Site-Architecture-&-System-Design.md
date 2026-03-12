@@ -1,76 +1,123 @@
-The Green FinTech BaaS Simulator is built on a modern, asynchronous Python stack (`FastAPI`, `SQLAlchemy 2.0`, `asyncpg`). It strictly adheres to a **Separation of Concerns** philosophy, utilizing a layered architecture to isolate network I/O, business logic, and database persistence.
+# Site Architecture & System Design
+
+This wiki page provides a comprehensive deep-dive into the architectural decisions, design patterns, and structural layout of the Green FinTech Banking-as-a-Service (BaaS) platform.
+
+The system is engineered around **Domain-Driven Design (DDD)** principles and the **Separation of Concerns (SoC)**, ensuring that HTTP routing, core business logic, and database persistence are strictly isolated. This modularity guarantees that the platform remains highly testable, scalable, and resilient.
 
 ---
 
-## 1. High-Level Component Architecture
+## 🗺️ High-Level System Architecture
 
-The system is divided into four primary logical layers:
+The BaaS platform operates as a containerised backend utilizing a highly asynchronous, non-blocking I/O model.
 
-1. **Presentation / API Layer (`routers`)**: Handles HTTP requests, enforces payload constraints via Pydantic, and routes valid data to the Service Layer.
-2. **Business Logic / Service Layer (`services`)**: The core brain. It executes the mathematical ESG calculations (Margin Ratchets, EPS), orchestrates external API calls, and manages database transactions.
-3. **Data Access Layer (`models` & `database`)**: SQLAlchemy ORM models mapping Python objects directly to PostgreSQL tables.
-4. **External Integrations**: Third-party APIs (OpenCorporates) used for entity verification and data enrichment.
+```mermaid
+graph TD
+    Client([Client / Swagger UI]) -->|HTTP REST| API[FastAPI Entrypoint]
 
----
+    subgraph Containerized Infrastructure
+        API -->|Cache-Aside | Cache[(Redis Cache)]
+        API -->|Async Session| DB[(PostgreSQL 18)]
 
-## 2. Directory Structure
+        subgraph Application Core
+            API -->|Delegates| Services[Service Layer]
+            Services -.->|ORM Models| DB
 
-The project follows a standard `src/` layout to prevent import bleed and ensure clear packaging.
+            subgraph Service Modules
+                Services --> CompanySvc[Company Service]
+                Services --> ESG_Svc[ESG Metric Service]
+                Services --> MathEngine[Loan Math Engine]
+                Services --> PDFSvc[ReportLab Generator]
+            end
+        end
+    end
 
-```text
-green-fintech-baas/
-├── alembic/                # Database migration scripts (schema version control)
-├── src/
-│   └── app/
-│       ├── api/            # FastAPI Routers (v1 endpoints)
-│       ├── core/           # App-wide settings, logger, and security configs
-│       ├── database/       # Async engine, session makers, and base classes
-│       ├── models/         # SQLAlchemy 2.0 ORM Entities (PostgreSQL schema)
-│       ├── schemas/        # Pydantic V2 Models (Data Transfer Objects)
-│       ├── services/       # Business logic and external API clients
-│       └── main.py         # Application factory and ASGI entry point
-├── tests/                  # Pytest suite (unit, integration, and fixtures)
-├── compose.yml      # Local development infrastructure
-├── Dockerfile              # Multi-stage build for production API
-└── pyproject.toml          # `uv` dependency and project metadata
+    CompanySvc -->|Live Entity Verification| External[OpenCorporates API]
+    MathEngine -.->|Static Baselines| MacroData[UK Gov Emissions & Grid Data]
 
 ```
 
 ---
 
-## 3. Core Domain Entities
+## 🏗️ Architectural Layers
 
-The domain is structured around a central aggregate root (`Company`), surrounded by transactional and reference data.
+The codebase within `src/app/` is strictly divided into functional layers to prevent "spaghetti code" and tightly coupled logic.
 
-* **`Company`**: The root aggregate. Uniquely identified by its UK Companies House ID. All SLLs and metrics tie back to this entity.
-* **`LoanSimulation`**: Transactional records storing the exact financial parameters, ESG scores, and calculated interest rates at the time a quote is generated.
-* **`EnvironmentalMetric`**: Yearly corporate ESG reports (Energy, Water, Waste, Carbon) tied to a specific company.
-* **Reference Datasets**: `RegionalEmission` and `NationalEnergy` exist independently of the core aggregate. They act as read-only baseline dictionaries queried during the simulation math to calculate the Environmental Performance Score (EPS).
+### 1. The Presentation / Network Layer (`src/app/api/`)
+
+This layer is solely responsible for handling incoming HTTP requests, enforcing network boundaries, and returning HTTP responses.
+
+* **FastAPI Routers:** Files like `v1/endpoints/companies.py` define the endpoints. They do *not* contain mathematical logic or complex database queries.
+* **Pydantic Schemas (`src/app/schemas/`):** Act as the strict boundary between the outside world and the internal system. They validate incoming JSON payloads and serialize outgoing SQLAlchemy models, preventing SQL injection and data malformation.
+
+### 2. The Service / Business Logic Layer (`src/app/services/`)
+
+This is the "brain" of the application. The HTTP routers delegate all complex tasks to these dedicated service classes.
+
+* **`loan_simulation_service.py`:** Executes the core mathematical Margin Ratchet calculation.
+* **`opencorporates_service.py`:** Manages the external HTTP requests to the OpenCorporates REST API, handling timeouts and fallback logic.
+* **`pdf_service.py`:** Operates entirely independently of the database to format and render binary PDF streams.
+
+### 3. The Data Access Layer (`src/app/models/` & `src/app/database/`)
+
+This layer handles all state persistence.
+
+* **SQLAlchemy 2.0 ORM:** Files in `models/` map Python classes directly to PostgreSQL tables.
+* **Asyncpg:** The system uses the asynchronous `asyncpg` driver to ensure the FastAPI event loop is never blocked while waiting for disk I/O.
+
+### 4. The Caching Tier (`src/app/core/redis.py`)
+
+To achieve sub-10ms response times for heavy computational endpoints (like PDF rendering or bulk CSV exports), the system implements a **Cache-Aside Pattern**.
+
+* Read-heavy endpoints check Redis first. If a "Cache Miss" occurs, the system queries PostgreSQL, computes the result, stores it in Redis, and returns the response.
+* Write-heavy endpoints (POST, PATCH, DELETE) automatically trigger targeted Cache Invalidations (e.g., purging `companies:list:*`) to prevent stale data.
 
 ---
 
-## 4. Data Flow Example: Generating a Loan Quote
+## 📂 Annotated Directory Structure
 
-To understand how the layers interact, here is the lifecycle of a `POST /api/v1/companies/{id}/simulate-loan` request:
+The repository is organized to separate infrastructure tooling from application logic and testing suites.
 
-1. **Ingestion (`api/v1/endpoints/companies.py`)**:
-FastAPI receives the payload. `LoanSimulationCreate` (Pydantic) validates that the loan amount is $>0$ and the term is $\le360$ months.
-2. **Orchestration (`services/loan_simulation_service.py`)**:
-The router passes validated data to the `LoanSimulationService`.
-3. **Data Aggregation**:
-The service queries the `Company` DB record. It then queries the `RegionalEmission` and `NationalEnergy` tables to fetch the UK baselines relevant to that specific company's location and year.
-4. **Mathematical Execution**:
-The pure `@staticmethod calculate_green_rate` executes the Margin Ratchet formula using the aggregated data to determine the ESG discount.
-5. **Persistence (`models/loan_simulation.py`)**:
-The service instantiates a `LoanSimulation` ORM object, commits it to PostgreSQL via the `AsyncSession`, and returns the materialized object.
-6. **Serialization (`schemas/loan_simulation_schema.py`)**:
-The router takes the ORM object, validates it against `LoanSimulationResponse`, and serializes it into the final JSON HTTP response.
+```text
+📦 green-fintech-baas
+ ┣ 📂 .github/           # CI/CD Workflows (Testing, Security, Releases)
+ ┣ 📂 alembic/           # Database migration engine (Schema state management)
+ ┃ ┗ 📂 versions/        # Version-controlled SQL deltas
+ ┣ 📂 data/              # Static seed datasets (UK Gov / OWID CSV and Excel files)
+ ┣ 📂 out/               # Local artifact generation directory (PDFs, CSVs)
+ ┣ 📂 scripts/           # Decomposed DevOps orchestration shell scripts
+ ┃ ┣ 📜 api-helper.sh    # FastAPI container and CRUD demo logic
+ ┃ ┣ 📜 pg-helper.sh     # Postgres, seeding, and Alembic lifecycle
+ ┃ ┣ 📜 rd-helper.sh     # Redis cache inspection and flushing
+ ┃ ┗ 📜 seed_db.py       # Asynchronous database population script
+ ┣ 📂 src/
+ ┃ ┗ 📂 app/             # Core Application Codebase
+ ┃   ┣ 📂 api/           # HTTP Routing, Endpoints, and Dependencies
+ ┃   ┣ 📂 core/          # App-wide singletons (Config, Logger, Redis connection)
+ ┃   ┣ 📂 database/      # SQLAlchemy session factories
+ ┃   ┣ 📂 models/        # ORM Table Definitions
+ ┃   ┣ 📂 schemas/       # Pydantic Input/Output Validation
+ ┃   ┗ 📂 services/      # Isolated Business Logic & Math Engines
+ ┣ 📂 tests/             # Pytest Suite
+ ┃ ┣ 📂 docker/          # Ephemeral compose network for isolated test DBs
+ ┃ ┣ 📂 fixtures/        # Static mock JSON payloads to ensure deterministic testing
+ ┃ ┣ 📂 integration/     # End-to-End API Router and Service tests
+ ┃ ┗ 📂 unit/            # Isolated logic tests (Math equations, Schema boundaries)
+ ┣ 📜 compose.yaml       # Master local infrastructure network definition
+ ┣ 📜 exec.sh            # The primary developer CLI entrypoint
+ ┣ 📜 pyproject.toml     # Project metadata and tool configuration (Ruff, Pytest)
+ ┗ 📜 uv.lock            # Deterministic Rust-based dependency lockfile
+
+```
 
 ---
 
-## 5. Infrastructure & Tooling
+## ⚙️ DevOps & Automation Architecture
 
-* **Dependency Management**: `uv` handles lightning-fast, reproducible builds via `uv.lock`.
-* **Database Migrations**: `alembic` tracks changes to the SQLAlchemy models and applies them to the PostgreSQL container.
-* **Containerization**: `docker-compose` spins up the network, PostgreSQL, and Redis (used for queueing or caching integrations) to mirror production locally.
-* **Testing**: The `pytest` suite heavily utilizes `fakeredis` and `pytest-asyncio` alongside ephemeral database containers to ensure complete testing isolation without network dependencies.
+The platform relies on a "shift-left" automation strategy to catch bugs and formatting errors before code is ever executed.
+
+1. **Pre-commit Hooks:** Enforced locally via `uv`. Before any commit is allowed, `ruff` strictly checks PEP-8 compliance and `mypy` enforces static type hints.
+2. **Containerization (`Dockerfile`):** A multi-stage Docker build process ensures the final `green-fintech-api` image contains only the compiled Python runtime and necessary dependencies, discarding build tools to minimize the attack surface.
+3. **Continuous Integration (`.github/workflows/`):**
+* **`ci.yaml`:** Runs the full Pytest suite against a matrix of environments on every push.
+* **`security.yaml`:** Scans for hardcoded secrets, outdated dependencies (via Dependabot), and known vulnerabilities.
+* **`release.yaml`:** Automates semantic versioning and artifact generation upon merging to the main branch.
