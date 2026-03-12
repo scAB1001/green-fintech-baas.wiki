@@ -22,7 +22,12 @@ sequenceDiagram
 
     Client->>API: POST /companies/ {company_number: "00445790"}
     API->>Svc: register_company("00445790")
-
+    alt Invalid/Missing Key
+        Auth-->>API: raise HTTPException
+        API-->>Client: 401 Unauthorized
+    else Valid Key
+        Auth-->>API: Proceed
+        API->>Svc: register_company("00445790")
     Svc->>DB: Check if company exists
     alt Exists in DB
         DB-->>Svc: Return existing Company
