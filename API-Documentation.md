@@ -1,5 +1,3 @@
-# API Documentation
-
 The Green FinTech Banking-as-a-Service (BaaS) API provides asynchronous, high-performance endpoints for corporate ESG tracking and Sustainability-Linked Loan (SLL) simulations. This documentation serves as your comprehensive reference for integrating our SLL calculation engine into your financial workflows.
 
 **Base URL:** `http://localhost:8080/api/v1`
