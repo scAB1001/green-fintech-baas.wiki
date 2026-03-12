@@ -4,6 +4,20 @@ We employ a dual-strategy approach: **Exploratory Manual Testing** via Swagger U
 
 ---
 
+## 🔒 API Authentication
+The Green FinTech BaaS API secures all `v1` transactional and data endpoints using static API Key authentication. 
+
+All client requests must include the `X-API-Key` HTTP header. If the header is missing or invalid, the API will reject the request with a `401 Unauthorized` status.
+
+**Example cURL Request:**
+```bash
+curl -X 'GET' \
+  'http://localhost:8080/api/v1/companies/' \
+  -H 'accept: application/json' \
+  -H 'X-API-Key: sk_test_greenfintech_123456'
+
+```
+
 ## 🌐 1. Exploratory Manual Testing (Swagger UI & ReDoc)
 
 Because the project is built using **FastAPI**, it natively generates an OpenAPI 3.1 schema. This automatically powers two distinct, browser-based testing interfaces that are served directly from the application.
