@@ -16,7 +16,7 @@
 ## Technical & API Design Documentation
 - [Overall Technical Design](Overall-Technical-Design)
 - [API Documentation](API-Documentation)
-- [Site Architecture](Site-Architecture)
+- [Site Architecture & Design](Site-Architecture-&-Design)
 - [Database Architecture & Schema Guide](Database-Architecture-&-Schema-Guide)
 
 ## Testing Strategy & Results
