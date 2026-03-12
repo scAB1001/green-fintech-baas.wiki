@@ -17,7 +17,7 @@
 - [Overall Technical Design](Overall-Technical-Design)
 - [API Documentation](API-Documentation)
 - [Site Architecture](Site-Architecture)
-- [Database Guide](Database-Guide)
+- [Database Architecture & Schema Guide](Database-Architecture-&-Schema-Guide)
 
 ## Testing Strategy & Results
 - [Backend Testing Strategy](Backend-Testing-Strategy)
