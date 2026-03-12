@@ -1,7 +1,7 @@
 # Wiki Contents
 - [🏠 Home](Home)
 
-## User & Technical Documentation
+## User & Setup Documentation
 - [GitHub Usage Guide](GitHub-Usage-Guide)
 - [Development Setup Guide](Development-Setup-Guide)
 - [Testing Setup Guide](Testing-Setup-Guide)
@@ -14,7 +14,7 @@
 - [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
 ## Technical & API Design Documentation
-- [Site Architecture & Design](Site-Architecture-&-Design)
+- [Site Architecture &  System Design](Site-Architecture-&-System-Design)
 - [API Documentation](API-Documentation)
 - [Database Architecture & Schema Guide](Database-Architecture-&-Schema-Guide)
 
