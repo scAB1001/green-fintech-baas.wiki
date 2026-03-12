@@ -6,11 +6,11 @@ The pipeline relies heavily on deterministic package management, ephemeral Docke
 
 ---
 
-# Phase 1: Prerequisites & System
+## Phase 1: Prerequisites & System
 
 This platform is engineered for modern, containerised workflows. Ensure your local machine meets the following requirements.
 
-# Certified Local Environment
+### Certified Local Environment
 
 The container configurations and bash orchestration scripts have been natively compiled and verified against the following specification:
 
@@ -18,7 +18,7 @@ The container configurations and bash orchestration scripts have been natively c
 * **Compute: ** AMD Ryzen 5 7520U(Quad Core, Boost 4.3GHz) | 32.0 GB Physical RAM
 * **Compiler/Runtime: ** GCC v13.3.0 | Python 3.12
 
-# Required Tooling
+### Required Tooling
 
 Ensure the following system-level dependencies are installed and configured in your system PATH:
 
@@ -33,11 +33,11 @@ Ensure the following system-level dependencies are installed and configured in y
 
 ---
 
-# Phase 2: External Dependencies & Licensing
+## Phase 2: External Dependencies & Licensing
 
 To actively ingest live corporate data, the BaaS engine requires external API access.
 
-# OpenCorporates API
+### OpenCorporates API
 
 As an academic project, you qualify for the OpenCorporates ** Public Benefit ** tier.
 
@@ -46,7 +46,7 @@ As an academic project, you qualify for the OpenCorporates ** Public Benefit ** 
 3. ** Rate Limits: ** This tier permits up to 10, 000 calls per day and 50, 000 calls per month.
 4. ** Legal Attribution: ** OpenCorporates data is provided under strict open-data licenses. Explicit attribution is legally required for published projects. Review the [[API Terms of Service](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /)](https: // opencorporates.com/legal-information/self-service-api-terms-of-service /) and [[General Terms of Use](https: // opencorporates.com/terms-of-use-2/)](https: // opencorporates.com/terms-of-use-2/).
 
-# UK Government Emissions Data
+### UK Government Emissions Data
 
 The algorithmic simulation engine requires a regional baseline dataset.
 
@@ -55,7 +55,7 @@ The algorithmic simulation engine requires a regional baseline dataset.
 
 ---
 
-# Phase 3: Workspace Initialization
+## Phase 3: Workspace Initialization
 
 **1. Clone the Repository**
 
@@ -116,11 +116,11 @@ Instead of manually creating virtual environments, use the orchestrator to trigg
 
 ---
 
-# Phase 4: Booting the Infrastructure
+## Phase 4: Booting the Infrastructure
 
 The project supports two primary modes of operation.
 
-# Option A: The Full Docker Stack (Recommended)
+### Option A: The Full Docker Stack (Recommended)
 
 This approach containerises the entire architecture(API, Database, Cache) into an isolated Docker network.
 
@@ -136,7 +136,7 @@ This approach containerises the entire architecture(API, Database, Cache) into a
 3. The script interactively prompts you to run Alembic schema migrations and execute `seed_db.py` to populate the database with mock OpenCorporates and UK Gov data.
 4. The API becomes available at `http: // localhost: 8080`.
 
-# Option B: Hybrid Local Development (For active coding)
+### Option B: Hybrid Local Development (For active coding)
 
 To maximise debugging capabilities and utilise Uvicorn's hot-reloading, run the database and cache in Docker, but execute the FastAPI server natively on your host machine.
 
