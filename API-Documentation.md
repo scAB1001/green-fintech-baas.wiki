@@ -2,15 +2,15 @@
 
 The Green FinTech Banking-as -a-Service(BaaS) API provides asynchronous, high-performance endpoints for corporate ESG tracking and Sustainability-Linked Loan(SLL) simulations. This documentation serves as your reference for integrating our SLL calculation engine into your financial workflows.
 
-**Base URL: ** `http: // localhost: 8080/api/v1/`
-**Content Type: ** `application/json` (unless requesting binary files)
+**Base URL:** `http://localhost: 8080/api/v1/`
+**Content Type:** `application/json` (unless requesting binary files)
 
 # 🚀 Getting Started & Interactive Docs
 
 Because this system is built on an API-first methodology using FastAPI, the codebase automatically maintains a live, interactive OpenAPI(Swagger) documentation page.
 
-* **Interactive UI: ** Navigate to `http: // localhost: 8080/docs` while the server is running to test endpoints directly in your browser.
-* **Authentication & Rate Limiting: ** For this academic deployment and local simulation environment, authentication(OAuth2) and rate-limiting have been bypassed to facilitate unhindered testing and examiner review.
+* **Interactive UI:** Navigate to `http://localhost: 8080/docs` while the server is running to test endpoints directly in your browser.
+* **Authentication & Rate Limiting:** For this academic deployment and local simulation environment, authentication(OAuth2) and rate-limiting have been bypassed to facilitate unhindered testing and examiner review.
 
 ---
 
@@ -24,7 +24,7 @@ This collection of endpoints establishes the foundational master-data spine of t
 
 Ingests a new company by verifying its UK Companies House ID against the live OpenCorporates API. This ensures all entities in the BaaS represent legally verified entities.
 
-* **Request Example: **
+* **Request Example:**
 ```bash
 curl - X POST "http://localhost:8080/api/v1/companies/" \
      - H "Content-Type: application/json" \
@@ -33,7 +33,7 @@ curl - X POST "http://localhost:8080/api/v1/companies/" \
 ```
 
 
-* **Expected Response(201 Created): **
+* **Expected Response(201 Created):**
 ```json
 {
   "id": 1,
@@ -47,7 +47,7 @@ curl - X POST "http://localhost:8080/api/v1/companies/" \
 ```
 
 
-* **Error Codes: **
+* **Error Codes:**
 * `400 Bad Request`: Invalid payload or OpenCorporates ID not found.
 * `500 Internal Server Error`: External API failure or database transaction error.
 
@@ -58,11 +58,11 @@ curl - X POST "http://localhost:8080/api/v1/companies/" \
 
 Retrieves a paginated list of all registered corporate entities. This endpoint utilizes a Cache-Aside Redis pattern(60-second TTL) to ensure rapid retrieval of large directory lists without burdening the database.
 
-* **Query Parameters: ** * `skip` (int, default: 0): Pagination offset.
+* **Query Parameters:** * `skip` (int, default: 0): Pagination offset.
 * `limit` (int, default: 20, max: 100): Pagination limit.
 
 
-* **Expected Response(200 OK): ** Returns an array of `Company` JSON objects.
+* **Expected Response(200 OK):** Returns an array of `Company` JSON objects.
 
 # Get Company
 
@@ -70,8 +70,8 @@ Retrieves a paginated list of all registered corporate entities. This endpoint u
 
 Retrieves a specific company by its internal primary key.
 
-* **Expected Response(200 OK): ** Returns the requested `Company` object.
-* **Error Codes: **
+* **Expected Response(200 OK):** Returns the requested `Company` object.
+* **Error Codes:**
 * `404 Not Found`: The specified company ID does not exist.
 
 
@@ -81,7 +81,7 @@ Retrieves a specific company by its internal primary key.
 
 Updates specific attributes of an existing corporate entity(e.g., correcting an industry sector or location). This is a partial update; only include the fields you wish to change.
 
-* **Request Example: **
+* **Request Example:**
 ```json
 {
   "business_sector": "Advanced Retail Logistics"
@@ -90,9 +90,9 @@ Updates specific attributes of an existing corporate entity(e.g., correcting an 
 ```
 
 
-* **Expected Response(200 OK): ** Returns the updated `Company` object.
-* **Side Effects: ** Proactively invalidates all related Redis cache keys(`company: {id}`, `companies: list: *`, `companies: csv`) to prevent data drift.
-* **Error Codes: ** `400 Bad Request`, `404 Not Found`.
+* **Expected Response(200 OK):** Returns the updated `Company` object.
+* **Side Effects:** Proactively invalidates all related Redis cache keys(`company: {id}`, `companies: list: *`, `companies: csv`) to prevent data drift.
+* **Error Codes:** `400 Bad Request`, `404 Not Found`.
 
 # Delete Company
 
@@ -100,9 +100,9 @@ Updates specific attributes of an existing corporate entity(e.g., correcting an 
 
 Hard-deletes a company from the system.
 
-* **Expected Response(204 No Content): ** Empty response body indicating successful deletion.
-* **Side Effects: ** Cascades dynamically to delete all associated `EnvironmentalMetrics` and `LoanSimulations` to maintain strict referential integrity.
-* **Error Codes: ** `404 Not Found`.
+* **Expected Response(204 No Content):** Empty response body indicating successful deletion.
+* **Side Effects:** Cascades dynamically to delete all associated `EnvironmentalMetrics` and `LoanSimulations` to maintain strict referential integrity.
+* **Error Codes:** `404 Not Found`.
 
 ---
 
@@ -116,7 +116,7 @@ To calculate an accurate SLL quote, the system requires primary environmental da
 
 Submits actual audited yearly environmental performance data for a company. The system strictly enforces a business rule of one metric report per calendar year to prevent duplicate data points.
 
-* **Request Example: **
+* **Request Example:**
 ```bash
 curl - X POST "http://localhost:8080/api/v1/companies/1/metrics" \
      - H "Content-Type: application/json" \
