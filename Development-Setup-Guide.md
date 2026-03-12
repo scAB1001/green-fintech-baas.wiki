@@ -46,13 +46,14 @@ Ensure your `.env` contains at least the following baseline configurations:
 # .env
 ENVIRONMENT=development
 PROJECT_NAME="Green FinTech BaaS Simulator"
-VERSION="0.1.0"
+VERSION="1.3.0"
 
 # Database Configuration (Matches docker-compose.yml)
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 POSTGRES_DB=green_fintech
 POSTGRES_PORT=5432
+POSTGRES_INITDB_ARGS=--auth=scram-sha-256
 DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/green_fintech
 
 # Redis Configuration
