@@ -4,7 +4,7 @@ Our schema is strictly normalised and follows a **Domain-Driven Design (DDD)** a
 
 ---
 
-## 🗄️ Database Entity-Relationship Diagram (ERD)
+## 🗄️ Database Entity-Relationship Diagram (ERD (Rough))
 
 The relational schema relies on strict foreign key constraints and cascading deletes to maintain referential integrity.
 
