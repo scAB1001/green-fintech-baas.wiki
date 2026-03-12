@@ -13,13 +13,9 @@
 - [Requirements Analysis](Requirements-Analysis)
 - [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
-## API Design & Usage
-- [API Documentation](API-Documentation)
-- [PDF Quote Generation & Design](PDF-Quote-Design)
-- [Data Export Formatting (CSV)](Data-Export-Formatting)
-
-## Technical Design Documentation
+## Technical & API Design Documentation
 - [Overall Technical Design](Overall-Technical-Design)
+- [API Documentation](API-Documentation)
 - [Site Architecture](Site-Architecture)
 - [Database Guide](Database-Guide)
 
