@@ -14,9 +14,8 @@
 - [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
 
 ## Technical & API Design Documentation
-- [Overall Technical Design](Overall-Technical-Design)
-- [API Documentation](API-Documentation)
 - [Site Architecture & Design](Site-Architecture-&-Design)
+- [API Documentation](API-Documentation)
 - [Database Architecture & Schema Guide](Database-Architecture-&-Schema-Guide)
 
 ## Testing Strategy & Results
