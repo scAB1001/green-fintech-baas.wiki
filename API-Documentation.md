@@ -56,9 +56,9 @@ curl - X POST "http://localhost:8080/api/v1/companies/" \
 
 **`GET / companies/`**
 
-Retrieves a paginated list of all registered corporate entities. This endpoint utilizes a Cache-Aside Redis pattern(60-second TTL) to ensure rapid retrieval of large directory lists without burdening the database.
+Retrieves a paginated list of all registered corporate entities. This endpoint utilises a Cache-Aside Redis pattern(60-second TTL) to ensure rapid retrieval of large directory lists without burdening the database.
 
-* **Query Parameters:** * `skip` (int, default: 0): Pagination offset.
+* **Query Parameters:** `skip` (int, default: 0): Pagination offset.
 * `limit` (int, default: 20, max: 100): Pagination limit.
 
 
