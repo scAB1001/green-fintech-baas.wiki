@@ -85,6 +85,7 @@ Populate `.env` with your newly acquired API key:
 
 ```ini
 # .env
+API_KEY=sk_test_greenfintech_123456
 ENVIRONMENT=development
 PROJECT_NAME="Green FinTech BaaS Simulator"
 VERSION="1.3.0"
