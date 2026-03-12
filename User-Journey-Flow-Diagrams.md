@@ -1,5 +1,7 @@
 This guide maps out the primary functional workflows of the Green FinTech BaaS platform. Understanding these Sequence Diagrams is critical for frontend developers integrating the API, as they illustrate exactly how the FastAPI routing layer delegates tasks, manages caching (Redis), and enforces database state (PostgreSQL).
 
+_**Note:** User Flow Diagrams are available within the repository's code, following `docs/user_flow/`_
+
 ---
 
 ## 🏢 Journey 1: Corporate Onboarding & Verification
