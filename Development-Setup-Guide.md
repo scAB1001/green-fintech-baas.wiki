@@ -6,7 +6,7 @@ The pipeline relies heavily on deterministic package management, ephemeral Docke
 
 ---
 
-# Phase 1: Prerequisites & System https://www.google.com/search?q=Requirements
+# Phase 1: Prerequisites & System
 
 This platform is engineered for modern, containerised workflows. Ensure your local machine meets the following requirements.
 
