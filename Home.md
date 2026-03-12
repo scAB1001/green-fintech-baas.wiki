@@ -37,7 +37,7 @@ The bank's loan officer utilises a platform powered by this API to augment their
 * **Deterministic Deployment:** Fully containerised architecture using Docker, orchestrated via GitHub Actions.
 
 ## 📚 Academic Deliverables
-As per the coursework requirements, the formal academic justifications and endpoint specifications are provided as standalone PDF documents located in the root directory of this repository:
+As per the coursework requirements, the formal academic justifications and endpoint specifications are provided as standalone PDF documents located in the sub directory `docs/` of this repository:
 * 📄 `Technical_Report.pdf` - Academic justification of the tech stack, GenAI usage analysis, and evaluation of limitations.
 * 📄 `API_Documentation.pdf` - The formal OpenAPI specification, documenting all endpoints, parameters, request/response JSON payloads, and authentication methods.
 
