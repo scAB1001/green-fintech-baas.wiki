@@ -15,38 +15,42 @@ sequenceDiagram
     autonumber
     actor Client
     participant API as FastAPI Router
+    participant Auth as Security Dependency
     participant Svc as CompanyService
     participant OC as OpenCorporates API
     participant DB as PostgreSQL
     participant Cache as Redis
 
-    Client->>API: POST /companies/ {company_number: "00445790"}
-    API->>Svc: register_company("00445790")
+    Client->>API: POST /companies/ + X-API-Key Header
+    API->>Auth: verify_api_key()
+    
     alt Invalid/Missing Key
         Auth-->>API: raise HTTPException
         API-->>Client: 401 Unauthorized
     else Valid Key
         Auth-->>API: Proceed
         API->>Svc: register_company("00445790")
-    Svc->>DB: Check if company exists
-    alt Exists in DB
-        DB-->>Svc: Return existing Company
-    else Not in DB
-        Svc->>OC: GET /companies/gb/00445790
-        OC-->>Svc: 200 OK (JSON Payload)
-        Svc->>DB: INSERT INTO companies
-        DB-->>Svc: Return instantiated Company
+        
+        Svc->>DB: Check if company exists
+        alt Exists in DB
+            DB-->>Svc: Return existing Company
+        else Not in DB
+            Svc->>OC: GET /companies/gb/00445790
+            OC-->>Svc: 200 OK (JSON Payload)
+            Svc->>DB: INSERT INTO companies
+            DB-->>Svc: Return instantiated Company
+        end
+
+        Svc-->>API: Return Company object
+
+        rect rgb(200, 150, 255)
+        Note over API, Cache: Aggressive Cache Invalidation
+        API->>Cache: DEL companies:list:*
+        API->>Cache: DEL companies:csv
+        end
+
+        API-->>Client: 201 Created (Company JSON)
     end
-
-    Svc-->>API: Return Company object
-
-    rect rgb(200, 150, 255)
-    Note over API, Cache: Aggressive Cache Invalidation
-    API->>Cache: DEL companies:list:*
-    API->>Cache: DEL companies:csv
-    end
-
-    API-->>Client: 201 Created (Company JSON)
 
 ```
 
