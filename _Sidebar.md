@@ -6,7 +6,7 @@
 - [GitHub Usage Guide](GitHub-Usage-Guide)
 - [Development Setup Guide](Development-Setup-Guide)
 - [Testing Setup Guide](Testing-Setup-Guide)
-- [Automation (GitHub Actions) Guide](Automation-Guide)
+- [Automation (GitHub Actions) Guide](Automation-Guide-(GitHub-Actions))
 - [PEP8 Code Guide](PEP8-Code-Guide)
 
 ## Research & Requirements
