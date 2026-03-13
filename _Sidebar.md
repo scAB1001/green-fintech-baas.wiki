@@ -1,24 +1,26 @@
-# Wiki Contents
-- [🏠 Home](Home)
-- [Project Roadmap](Project-Roadmap)
+### 🏠 Overview
+* [Home](Home)
+* [Development Roadmap](Project-Roadmap)
 
-## User & Setup Documentation
-- [GitHub Usage Guide](GitHub-Usage-Guide)
-- [Development Setup Guide](Development-Setup-Guide)
-- [Testing Setup Guide](Testing-Setup-Guide)
-- [Automation (GitHub Actions) Guide](Automation-Guide-(GitHub-Actions))
-- [PEP8 Code Guide](PEP8-Code-Guide)
+### 🚀 Getting Started
+* [Development Setup Guide](Development-Setup-Guide)
+* [Testing Setup Guide](Testing-Setup-Guide)
+* [GitHub Usage Guide](GitHub-Usage-Guide)
 
-## Research & Requirements
-- [Market Research & Data Sourcing](Market-Research-&-Data-Sourcing)
-- [Requirements Analysis](Requirements-Analysis)
-- [User Journey Flow Diagrams](User-Journey-Flow-Diagrams)
+### 🏗️ Architecture & Design
+* [Site Architecture & System Design](Site-Architecture-&-System-Design)
+* [Database Architecture & Schema](Database-Architecture-&-Schema-Guide)
+* [User Journeys & Data Flows](User-Journey-Flow-Diagrams)
 
-## Technical & API Design Documentation
-- [Site Architecture &  System Design](Site-Architecture-&-System-Design)
-- [API Documentation](API-Documentation)
-- [Database Architecture & Schema Guide](Database-Architecture-&-Schema-Guide)
+### 📚 API & Standards
+* [API Documentation](API-Documentation)
+* [Automation & CI/CD](Automation-Guide-(GitHub-Actions))
+* [PEP8 Code Guide](PEP8-Code-Guide)
 
-## Testing Strategy & Results
-- [Backend Testing Strategy](Backend-Testing-Strategy)
-- [API Interface Testing](API-Interface-Testing)
+### 🧪 Testing & QA
+* [Backend Testing Strategy](Backend-Testing-Strategy)
+* [API Interface Testing](API-Interface-Testing)
+
+### 📊 Research & Planning
+* [Requirements Analysis](Requirements-Analysis)
+* [Market Research & Data Sourcing](Market-Research-&-Data-Sourcing)
