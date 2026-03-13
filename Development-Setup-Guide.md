@@ -65,6 +65,9 @@ cd green-fintech-baas
 
 ```
 
+_Alternatively_, you could grab the latest release (v1.3.0) from the Releases section and unzip it.
+
+
 **2. Make Orchestration Scripts Executable**
 The project decomposes complex Docker and database tasks into modular bash scripts located in the `scripts/` directory. Grant them execution permissions:
 
