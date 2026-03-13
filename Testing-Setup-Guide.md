@@ -1,3 +1,6 @@
+This guide details the testing architecture for the Green FinTech BaaS platform. Our testing philosophy relies on **environment isolation** and **deterministic execution**. By leveraging `pytest`, `pytest-asyncio`, and `pytest-docker`, we ensure that tests run in milliseconds without polluting local development databases, while still providing 100% branch coverage confidence.
+
+---
 ## 📂 Test Directory Architecture
 
 The `tests/` directory is strictly partitioned to separate pure logic validation from heavy, I/O-bound database testing.
