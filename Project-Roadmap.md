@@ -93,7 +93,7 @@ graph TD
     subgraph Phase 6: Testing & QA
         N --> O[Pytest Unit & Integration Suite]
         O --> P[Pytest-Docker Ephemeral DBs]
-        P --> Q[100% Codecov & Swagger/Postman Checks]
+        P --> Q[Codecov & Swagger/Postman Checks]
     end
 
     subgraph Phase 7: Deployment
