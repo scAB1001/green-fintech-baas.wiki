@@ -1,5 +1,3 @@
-# Site Architecture & System Design
-
 This wiki page provides a comprehensive deep-dive into the architectural decisions, design patterns, and structural layout of the Green FinTech Banking-as-a-Service (BaaS) platform.
 
 The system is engineered around **Domain-Driven Design (DDD)** principles and the **Separation of Concerns (SoC)**, ensuring that HTTP routing, core business logic, and database persistence are strictly isolated. This modularity guarantees that the platform remains highly testable, scalable, and resilient.
